@@ -13,6 +13,13 @@ Commands before the first "Upon Hearing" directive are executed with every user 
 ### `Consider If:condition`
 Commands after a "Consider If" directive should only be valid if the directive's specified condition is true.  And among valid ones, only one may be chosen per user statement.  
 
+## Patterns
+Patterns may be employed to identify or generate text in various places.  Everywhere except the "Upon Hearing" directive, a pattern should be in quotes.  Also, variable components of a pattern may be specified by enclosing the variable name in square brackets.  Either a quote or a square bracket may be escaped with a backslash, if you need to use them as part of the pattern itself.
+
+Upon matching a pattern (any kind of read operation), if a variable name used has already been assigned then it is populated as such in the pattern.  Otherwise, the variable acts as a wildcard in the pattern match operation.  That is, all matches are retrieved and the variable name is assigned accordingly.  For example, `Upon Hearing: my favorite food is [food]` will assign "cake" if the user statement is "My favorite food is cake.".  However, the `Recall "[user] has [food]"` command would seek any user's who's favorite food is "cake" because we've already assigned the variable `[cake]` but not `[person]`.  So the recall command would assign `[person]` with every matching value in memory... those who have cake, in this case..
+
+In a write operation, such as the pattern given to the "Say "pattern"" command, 
+
 ## Commands
 Available Commands are listed below.  For timings, a command may be suffixed with a timing specification such as " in 10 minutes" or "at 5:00pm".
 
