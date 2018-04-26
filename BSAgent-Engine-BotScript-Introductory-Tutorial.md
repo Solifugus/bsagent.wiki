@@ -18,7 +18,7 @@ Patterns may be employed to identify or generate text in various places.  Everyw
 
 Upon matching a pattern (any kind of read operation), if a variable name used has already been assigned then it is populated as such in the pattern.  Otherwise, the variable acts as a wildcard in the pattern match operation.  That is, all matches are retrieved and the variable name is assigned accordingly.  For example, `Upon Hearing: my favorite food is [food]` will assign "cake" if the user statement is "My favorite food is cake.".  However, the `Recall "[user] has [food]"` command would seek any user's who's favorite food is "cake" because we've already assigned the variable `[cake]` but not `[person]`.  So the recall command would assign `[person]` with every matching value in memory... those who have cake, in this case..
 
-In a write operation, such as the pattern given to the "Say "pattern"" command, 
+In a write operation, such as the pattern given to the "Say "pattern"" command, assigned variables are transformed to the values they hold (could be a comma separated list of recalled values).  If a variable is not assigned then the variable name itself is left.  Also, any conjugations defined are transformed.  For example, if the variable `[person]` is assigned "bob", "fred", and "sally" but `[food]` is not assigned any value then the `Say "I know that [person] has [food]."` will transform to generate "I know that bob, fred, sally has food.". 
 
 ## Commands
 Available Commands are listed below.  For timings, a command may be suffixed with a timing specification such as " in 10 minutes" or "at 5:00pm".
