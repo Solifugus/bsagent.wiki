@@ -4,7 +4,7 @@ BSAgent is short for "BotScript Agent".  BSAgent is an engine for driving a bot'
 
 The script is extensible and manages timed responses, too.  Although the extensibility features might not be well polished in the current iteration, you can add action commands.  And action commands may be given timing specifications, such as to do something after so many minutes or at such and such a time.
 
-Introductory Tutorial for the BSAGent Engine's BotScript
+[Introductory Tutorial to BSAgent BotScript](https://github.com/Solifugus/bsagent/wiki/BSAgent-Engine-BotScript-Introductory-Tutorial)
 
 ## Unfinished Work
 
