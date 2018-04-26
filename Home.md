@@ -18,4 +18,10 @@ The BsAgent object may instantiate an instance of itself and thereby a contempla
 
 Goals are things to achieve as many times or as much as possible.  Objectives are things to accomplish once then be done.  Obstacles are things to avoid having happen.  When choices must be made, the BSAgent engine will look ahead to judge which decisions are more likely to result in the highest priority goals and objectives while avoiding obstacles.
 
+### Enhancement of BotScript
 
+Although this will break backward compatibility, I think it makes to modify the "Condition" directive to two forms: 
+`If:condition`
+and
+`Consider If:condition`
+This would enable specification of definitely doing under given conditions and optionally doing (meaning a decision must be made).  The difference could be useful.
