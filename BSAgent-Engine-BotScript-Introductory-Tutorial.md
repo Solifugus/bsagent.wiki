@@ -16,8 +16,31 @@ Commands after a "Consider If" directive should only be valid if the directive's
 ## Commands
 Available Commands are listed below.  For timings, a command may be suffixed with a timing specification such as " in 10 minutes" or "at 5:00pm".
 
+**Mostly Useful Early in Script:**
+* Synonyms word:other, words, with, same, meaning
+* Group word:list, of, other, words
+* Conjugate "word1" To "word2"
+* Always Recall variable
+
+**Mostly Useful As a Reaction:**
 * Say "pattern"
 * Remember "pattern"
+* Recall "pattern"
 * Forget "pattern"
+* Expect "pattern" As "pattern"
+* Interpret As "pattern"
+* Request "RESTful call"
+
+## Conditions
+
+Conditions are specified logic.  The logic may comprise of pattern count comparisons plus And, Or, Not, and parenthesis.  For example: `Consider If: "[user]'s favorite food is [food]" > 3 Or "[user] likes all food"` will evaluate as true if the the variable "[user]" is currently assigned "Bob" and the following is currently remembered into memory:
+
+    Bob's favorite food is cake
+    Bob's favorite food is icecream
+    Bob's favorite food is apples
+    Bob likes all food
+
+The first part of the condition is false because there are only 3 matches and it's asking for more than three matches.  However, the second part is true because there is at least one match to "[user] likes all food".  If no numerical operator is specified then zero matches is false and anything more is true.
+
 
 
