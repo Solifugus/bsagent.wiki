@@ -44,32 +44,33 @@ The first part of the condition is false because there are only 3 matches and it
 
 # More Complete Example
 
+The following is very brief but complete, in a sense:
 
-  -- Synonyms specify that various words may be interpreted the same
-  Synonyms yes:yep, yeah, sure
-  Synonyms no:nah, nope
-  Synonyms hello:hi, howdy
+    -- Synonyms specify that various words may be interpreted the same
+    Synonyms yes:yep, yeah, sure
+    Synonyms no:nah, nope
+    Synonyms hello:hi, howdy
 
-  -- Conjugations are terms to change when replying to the user.. 
-  Conjugate "me" To "you"
-  Conjugate "you" To "me"
-  Conjugate "my" To "your"
-  Conjugate "your To "my"
+    -- Conjugations are terms to change when replying to the user.. 
+    Conjugate "me" To "you"
+    Conjugate "you" To "me"
+    Conjugate "my" To "your"
+    Conjugate "your To "my"
 
-  -- Variables to keep in working memory between statements
-  Always Recall it
+    -- Variables to keep in working memory between statements
+    Always Recall it
 
-  -- On the opening of a new session with a user
-  Upon Hearing:~new session
-      Say "Hello."
-      Remember "said hello to user"
+    -- On the opening of a new session with a user
+    Upon Hearing:~new session
+        Say "Hello."
+        Remember "said hello to user"
 
-  -- This is a way to program responses to "Hello"
-  Upon Hearing:hello
-      Consider If: "user name is [name]" = 0
-          Say "What is your name?"
-          Expect "[name]" As "My name is [name]."
-      Consider If: "user name is [user]" > 0 
+    -- This is a way to program responses to "Hello"
+    Upon Hearing:hello
+        Consider If: "user name is [name]" = 0
+            Say "What is your name?"
+            Expect "[name]" As "My name is [name]."
+        Consider If: "user name is [user]" > 0 
           Say "So what can I do for you, [name]?"
 
   -- This illustrates some logic that works with the above..
