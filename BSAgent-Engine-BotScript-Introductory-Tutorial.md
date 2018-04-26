@@ -7,5 +7,45 @@ In processing a statement, the BSAgent Engine runs through its loaded botscript 
 ## Basic Example
 ***
 `
-blah
+-- Synonyms specify that various words may be interpreted the same
+Synonyms yes:yep, yeah, sure
+Synonyms no:nah, nope
+Synonyms hello:hi, howdy
+
+-- Conjugations are terms to change when replying to the user.. 
+Conjugate "me" To "you"
+Conjugate "you" To "me"
+Conjugate "my" To "your"
+Conjugate "your To "my"
+
+-- Variables to keep in working memory between statements
+Always Recall it
+
+-- On the opening of a new session with a user
+Upon Hearing:~new session
+    Say "Hello."
+    Remember "said hello to user"
+
+-- This is a way to program responses to "Hello"
+Upon Hearing:hello
+    If: "user name is [name]" = 0
+        Say "What is your name?"
+        Expect "[name]" As "My name is [name]."
+    If: "user name is [user]" > 0 
+        Say "So what can I do for you, [name]?"
+
+-- This illustrates some logic that works with the above..
+Upon Hearing:my name is [name]
+    If:"user name is [already] > 0 
+        Say "I thought your name was [already]? I will assume you have multiple names."
+        Remember "user name is [name]"
+    If:"user name is [known]" = 0
+        Say "I will remember you, [name]."
+        Remember "user name is [name]"
+
+-- This illustrates how to forget something and to assume the user said something else ("Hello", in this case)
+Upon Hearing "my name is not [name]"
+    Forget "user name is [name]"
+    Interpret As "Hello"
+
 `
